@@ -32,9 +32,9 @@ To run the proto_bot in simulation and test localization, do step-by-step as bel
 - [In the case: saved pose in yaml file is not same as the current pose of the robot] At this time, the pose in "localization_server/robotPose/robot_pose.yaml" will be automatically updated by a good AMCL pose (if AMCL pose's confidence **higher than 0.9**) after you set initial pose. OR, (you can also change to the current pose manually every time before running Terminal 2). Later, we can update by other ways 
 
 - Check "virtualMax" and "rangeCutoff" in "icpLocalization.cpp" for different maps. At this moment, we use fixed range for partial ICP. Later, we must replace fixed range by the maximum number of data. Here’s an example: get the real scan data in all angle, and check the number of data until the maximum number of data is reached → the distance from the furthest scan point to the position of the robot (or lidar) is used as the range to extract partial map and get virtual scan.
-
+  
+- In "icpLocalization.cpp", ro2Li = 0.36 is the length from origin of the robot to lidar (to consider partial map in lidar frame). If your scan data is in base frame, you should change it to 0.0 (Maybe you need to change it in the future when you apply to real robot. However, at this moment, it should be 0.36 if you run proto_bot in gazebo)
 
 - Upload data gathering and script to run robot and subscribe related topics for re-evaluation => to this repository
 
-- In "icpLocalization.cpp", ro2Li = 0.36 is the length from origin of the robot to lidar (to consider partial map in lidar frame). If your scan data is in base frame, you should change it to 0.0 (Maybe you need to change it in the future when you apply to real robot. However, at this moment, it should be 0.36 if you run proto_bot in gazebo) 
 
