@@ -56,9 +56,10 @@ To run the proto_bot in simulation and test localization, do step-by-step as bel
 - Upload data gathering and script to run robot and subscribe related topics for re-evaluation => to this repository
 
 ## Publications:
-_Check out our paper for more details of the work in this repository. And, please cite our paper if you are using this package for your work:_
+_[Please cite our paper if you are using this package for your work] Check out our paper for more details of the work in this repository:_
 
 **Nguyen Van Toan, and Jo Jaewon, "Integrated Confidence-Aware Localization for Indoor Mobile Robots using Two-Dimensional Laser Scans,"**
+
 
 
 
