@@ -41,7 +41,7 @@ To run the proto_bot in simulation and test localization, do step-by-step as bel
   - In Terminal 2: ros2 launch localization_server localization_correct.launch.py
 
     
-**Notes:**
+# Notes:
 - You do not need to care about turtblebot3 or nav2_bringup, you can also remove GAZEBO_MODEL_PATH in bashrc (this is not necessary)
 
 - If the error related to cycletimes happened => please install rmw-cyclonedds-cpp
@@ -53,6 +53,7 @@ To run the proto_bot in simulation and test localization, do step-by-step as bel
 - In "icpLocalization.cpp", ro2Li = 0.36 is the length from origin of the robot to lidar (to consider partial map in lidar frame). If your scan data is in base frame, you should change it to 0.0 (Maybe you need to change it in the future when you apply to real robot. However, at this moment, it should be 0.36 if you run proto_bot in gazebo)
 
 - Upload data gathering and script to run robot and subscribe related topics for re-evaluation => to this repository
+
 
 
 
