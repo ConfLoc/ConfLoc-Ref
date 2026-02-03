@@ -26,14 +26,15 @@ At the very first step: git clone "ConfLoc package to your PC"
 - Before you build "Navigation2", you must replace original "nav2_amcl" in "Navigation2" folder by "nav2_amcl" in this repository.
 - After installed Gazebo and built Navigation2 with provided nav2_amcl, you then build remaining packages in this repositories.
 - **DO NOT FORGET** to change "robotPosePath" (in icpLocalization.cpp) to the current directory of the related .yaml file in your PC, because it is currently a absolute directory.
-### RUN Robot and Localization in Simulation:
+### RUN Robot and Localization:
+####  In Simulation:
 **Make sure that you set use_sim_time = True**
 - (Step 1): In Termial 1, run: ros2 launch proto_bot proto_exc.launch.py
  => robot description, gazebo, rviz2, and navigation2 will automatically started => Then, you should set initial pose of the robot in RVIZ (for the first time).
 - (Step 2): In Terminal 2, run: ros2 launch localization_server localization_correct.launch.py
 - (Step 3): To automate robot navigation from a start to a goal pose, and save robot current poses and ground truth, you can change values in "locEval.py" ("poseDebugging" folder) and run. Or if you want to visualize the path of the robot, you can run "robotPoseVis.py" in the same folder. 
 
-### RUN Robot and Localization with real robot:
+#### With real robot:
 You must replace the urdf file in "proto_bot" by the file containing the configurations of your robot.
 And, remember to set: "use_sim_time = False"
    
@@ -48,6 +49,7 @@ And, remember to set: "use_sim_time = False"
 _[Please cite our paper if you are using this repository for your work] Check out our paper for more details of the work in this repository:_
 
 **Nguyen Van Toan, and Jo Jaewon, "Integrated Confidence-Aware Localization for Indoor Mobile Robots using Two-Dimensional Laser Scans,"**
+
 
 
 
