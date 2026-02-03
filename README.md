@@ -35,8 +35,7 @@ At the very first step: git clone "ConfLoc package to your PC"
 - (Step 3): To automate robot navigation from a start to a goal pose, and save robot current poses and ground truth, you can change values in "locEval.py" ("poseDebugging" folder) and run. Or if you want to visualize the path of the robot, you can run "robotPoseVis.py" in the same folder. 
 
 #### With real robot:
-You must replace the urdf file in "proto_bot" by the file containing the configurations of your robot.
-And, remember to set: "use_sim_time = False"
+- You must replace the urdf file in "proto_bot" by the file containing the configurations of your robot. And, remember to set: "use_sim_time = False"
    
 ## Notes:
 - The latest pose of the robot is saved in "localization_server/robotPose/robot_pose.yaml". This design helps the robot to know its last good pose in the previous execution. For example, if you powered off the robot and didn't relocate the robot, the pose in the .yaml file will be loaded and considered as the initial pose of the robot.
@@ -49,6 +48,7 @@ And, remember to set: "use_sim_time = False"
 _[Please cite our paper if you are using this repository for your work] Check out our paper for more details of the work in this repository:_
 
 **Nguyen Van Toan, and Jo Jaewon, "Integrated Confidence-Aware Localization for Indoor Mobile Robots using Two-Dimensional Laser Scans,"**
+
 
 
 
