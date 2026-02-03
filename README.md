@@ -10,8 +10,8 @@ This repository provides a source-code reference implementation of ConfLoc:
 - An AMCL confidence metric to better evaluate the AMCL pose quality
 - Integrations of Partial ICP and modified AMCL to provide continuous localization for indoor mobile robot, exhibit complementary strengths between Partial ICP and modified AMCL.
 
-**Demo Video**
-A demo video showcasing localization capabilities of some different methods can be found in this link: [Demo Video](https://www.youtube.com/watch?v=46jHJsPX8s8)  
+**Demo Video:**
+A demo video showcasing localization capabilities of some different methods: [Demo Video](https://www.youtube.com/watch?v=46jHJsPX8s8)  
 
 ## Source-Code:
 - 
@@ -54,6 +54,7 @@ To run the proto_bot in simulation and test localization, do step-by-step as bel
 - In "icpLocalization.cpp", ro2Li = 0.36 is the length from origin of the robot to lidar (to consider partial map in lidar frame). If your scan data is in base frame, you should change it to 0.0 (Maybe you need to change it in the future when you apply to real robot. However, at this moment, it should be 0.36 if you run proto_bot in gazebo)
 
 - Upload data gathering and script to run robot and subscribe related topics for re-evaluation => to this repository
+
 
 
 
