@@ -26,39 +26,29 @@ At the very first step: git clone "ConfLoc package to your PC"
 - Before you build "Navigation2", you must replace original "nav2_amcl" in "Navigation2" folder by "nav2_amcl" in this repository.
 - After installed Gazebo and built Navigation2 with provided nav2_amcl, you then build remaining packages in this repositories.
 - **DO NOT FORGET** to change "robotPosePath" (in icpLocalization.cpp) to the current directory of the related .yaml file in your PC, because it is currently a absolute directory.
-### RUN
+### RUN Robot and Localization in Simulation:
+**Make sure that you set use_sim_time = True**
+- (Step 1): In Termial 1, run: ros2 launch proto_bot proto_exc.launch.py
+ => robot description, gazebo, rviz2, and navigation2 will automatically started => Then, you should set initial pose of the robot in RVIZ (for the first time).
+- (Step 2): In Terminal 2, run: ros2 launch localization_server localization_correct.launch.py
+- (Step 3): To automate robot navigation from a start to a goal pose, and save robot current poses and ground truth, you can change values in "locEval.py" ("poseDebugging" folder) and run. Or if you want to visualize the path of the robot, you can run "robotPoseVis.py" in the same folder. 
 
-
-
-- To run robot in simulations and test locaization:
-   (Step 1): 
-
-  - In Termial 1: ros2 launch proto_bot proto_exc.launch.py
-
-    => robot description, gazebo, rviz2, and navigation2 will automatically started => set initial pose of the robot in RVIZ
-
-  - [In the case: saved pose in yaml file is not same as the current pose of the robot] The pose in "localization_server/robotPose/robot_pose.yaml" will be automatically updated by a good AMCL pose (if AMCL pose's confidence **higher than 0.9**) after you set initial pose. OR, you can also change to the current pose manually
-
-  - In Terminal 2: ros2 launch localization_server localization_correct.launch.py
-
-    
+### RUN Robot and Localization with real robot:
+You must replace the urdf file in "proto_bot" by the file containing the configurations of your robot.
+And, remember to set: "use_sim_time = False"
+   
 ## Notes:
-- You do not need to care about turtblebot3 or nav2_bringup, you can also remove GAZEBO_MODEL_PATH in bashrc (this is not necessary)
-
-- If the error related to cycletimes happened => please install rmw-cyclonedds-cpp
-
-- [In the case: saved pose in yaml file is not same as the current pose of the robot] At this time, the pose in "localization_server/robotPose/robot_pose.yaml" will be automatically updated by a good AMCL pose (if AMCL pose's confidence **higher than 0.9**) after you set initial pose. OR, (you can also change to the current pose manually every time before running Terminal 2). Later, we can update by other ways 
-
-- Check "virtualMax" and "rangeCutoff" in "icpLocalization.cpp" for different maps. At this moment, we use fixed range for partial ICP. Later, we must replace fixed range by the maximum number of data. Here’s an example: get the real scan data in all angle, and check the number of data until the maximum number of data is reached → the distance from the furthest scan point to the position of the robot (or lidar) is used as the range to extract partial map and get virtual scan.
-  
-- In "icpLocalization.cpp", ro2Li = 0.36 is the length from origin of the robot to lidar (to consider partial map in lidar frame). If your scan data is in base frame, you should change it to 0.0 (Maybe you need to change it in the future when you apply to real robot. However, at this moment, it should be 0.36 if you run proto_bot in gazebo)
-
-- Upload data gathering and script to run robot and subscribe related topics for re-evaluation => to this repository
+- The latest pose of the robot is saved in "localization_server/robotPose/robot_pose.yaml". This design helps the robot to know its last good pose in the previous execution. For example, if you powered off the robot and didn't relocate the robot, the pose in the .yaml file will be loaded and considered as the initial pose of the robot.
+- [In the case: saved pose in yaml file is not same as the current pose of the robot] The pose in "localization_server/robotPose/robot_pose.yaml" will be automatically updated by a good AMCL pose (if AMCL pose's confidence **higher than 0.9**) after you set initial pose. OR, you can also change to the current pose manually every time before running Terminal 2.
+- If the error related to cycletimes occurred, please install rmw-cyclonedds-cpp.
+- Check "virtualMax" and "rangeCutoff" in "icpLocalization.cpp" for different maps. Currently, a fixed range is used for partial ICP. Later, this fixed range must be replaced by the maximum number of data. For example: get the real scan data in all angle, and check the number of data until the maximum number of data is reached, then the distance from the furthest scan point to the position of the robot (or lidar) is used as the range to extract partial map and get virtual scan.
+- In "icpLocalization.cpp", "ro2Li = 0.36" is the length from "the origin of the robot coordinates" to "the origin of the lidar coordinates" (to consider partial map in lidar frame). If your scan data is in base frame, you should change it to 0.0 (Maybe you need to change it in the future when you apply to real robot. However, currently, it should be 0.36 if you run proto_bot in gazebo).
 
 ## Publications:
 _[Please cite our paper if you are using this repository for your work] Check out our paper for more details of the work in this repository:_
 
 **Nguyen Van Toan, and Jo Jaewon, "Integrated Confidence-Aware Localization for Indoor Mobile Robots using Two-Dimensional Laser Scans,"**
+
 
 
 
