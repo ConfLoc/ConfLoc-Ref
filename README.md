@@ -1,4 +1,4 @@
-<h1>Integrated Confidence-Aware Localization for Indoor Mobile Robots using Two-Dimensional Laser Scans</h1>
+<h1>ConfLoc: Integrated Confidence-Aware Localization for Indoor Mobile Robots using Two-Dimensional Laser Scans</h1>
 # Test Partial ICP + AMCL in Gazebo
 
 - proto_bot: description of the prototype robot (at Mobyus), run robot in Gazebo, tf, rviz2, navigation2, and a node to publish /feed_vel
@@ -37,6 +37,7 @@ To run the proto_bot in simulation and test localization, do step-by-step as bel
 - In "icpLocalization.cpp", ro2Li = 0.36 is the length from origin of the robot to lidar (to consider partial map in lidar frame). If your scan data is in base frame, you should change it to 0.0 (Maybe you need to change it in the future when you apply to real robot. However, at this moment, it should be 0.36 if you run proto_bot in gazebo)
 
 - Upload data gathering and script to run robot and subscribe related topics for re-evaluation => to this repository
+
 
 
 
