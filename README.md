@@ -14,24 +14,24 @@ This repository provides a source-code reference implementation of ConfLoc:
 A demo video showcasing localization capabilities of some different methods: [Demo Video](https://www.youtube.com/watch?v=46jHJsPX8s8)  
 
 ## Source-Code:
-- 
+- proto_bot: includes a description of the prototype robot, run robot with Gazebo, tf, rviz2, navigation2, and a node to publish /feed_vel
+- nav2_amcl: this is an AMCL package with confidence metric integrated, and contact with Partial ICP through their confidences. The original "nav2_amcl" package was cloned from [Navigation2](https://github.com/ros-navigation/navigation2).
+- localization_server and localization_server_msgs: provides source-code of Partial ICP (with its ROS message).
+- poseDebugging: includes 2 Python scripts, to support debugging and data gathering.
    
 ## Re-Implementation:
+At the very first step: git clone "ConfLoc package to your PC"
+### Dependencies:
+- Since the ConfLoc was tested with ROS2 Humble, you must install ROS2 Humble, Gazebo, and Navigation2 on your PC first.
+- Before you build "Navigation2", you must replace original "nav2_amcl" in "Navigation2" folder by "nav2_amcl" in this repository.
+- After installed Gazebo and built Navigation2 with provided nav2_amcl, you then build remaining packages in this repositories.
+- **DO NOT FORGET** to change "robotPosePath" (in icpLocalization.cpp) to the current directory of the related .yaml file in your PC, because it is currently a absolute directory.
+### RUN
 
-- proto_bot: description of the prototype robot (at Mobyus), run robot in Gazebo, tf, rviz2, navigation2, and a node to publish /feed_vel
 
-- nav2_amcl: AMCL package with AMCL pose confidence, and contact with Partial ICP
 
-- localization_server, and localization_server_msgs are Partial ICP, and its msg, respectively  
-
-To run the proto_bot in simulation and test localization, do step-by-step as below: 
-  - git clone package to your PC
-  
-  - Replace "original nav2_amcl in navigation2" by "nav2_amcl in this repository"
-  
-  - Do not forget to change robotPosePath (in icpLocalization.cpp) to absolute directory of your laptop
-
-  - Build relevant packages in the relevant workspaces 
+- To run robot in simulations and test locaization:
+   (Step 1): 
 
   - In Termial 1: ros2 launch proto_bot proto_exc.launch.py
 
@@ -56,9 +56,10 @@ To run the proto_bot in simulation and test localization, do step-by-step as bel
 - Upload data gathering and script to run robot and subscribe related topics for re-evaluation => to this repository
 
 ## Publications:
-_[Please cite our paper if you are using this package for your work] Check out our paper for more details of the work in this repository:_
+_[Please cite our paper if you are using this repository for your work] Check out our paper for more details of the work in this repository:_
 
 **Nguyen Van Toan, and Jo Jaewon, "Integrated Confidence-Aware Localization for Indoor Mobile Robots using Two-Dimensional Laser Scans,"**
+
 
 
 
