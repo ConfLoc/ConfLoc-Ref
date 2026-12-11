@@ -47,7 +47,7 @@ At the very first step: git clone "ConfLoc package to your PC"
 ## Publications:
 _[Please cite our paper if you are using this repository for your work] Check out our paper for more details of the work in this repository:_
 
-Nguyen Van Toan, and Jo Jaewon, "_Integrated Confidence-Aware Localization for Indoor Mobile Robots using Two-Dimensional Laser Scans_,"
+Nguyen Van Toan, and Jo Jaewon, "_Integrated Confidence-Aware Localization for Indoor Mobile Robots using Two-Dimensional Laser Scans_," 2026.
 
 
 
